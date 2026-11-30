@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Print your files | PrintGo</title>
+  <meta name="theme-color" content="#f4f6f9" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+  <script src="/config.js"></script>
+</head>
+<body>
+  <main class="cust">
+    <header class="cust-head" id="shop-head">
+      <div class="shop-avatar" id="shop-avatar">P</div>
+      <div>
+        <h1 id="shop-name">Loading shop…</h1>
+        <p id="shop-sub"></p>
+      </div>
+    </header>
+
+    <!-- loading / error -->
+    <section id="view-loading" class="empty"><div class="spinner" style="margin:auto"></div></section>
+    <section id="view-error" class="card empty" hidden>
+      <strong id="error-title">Shop not found</strong>
+      <p id="error-text">Check the QR code or ask the shop for their PrintGo link.</p>
+    </section>
+
+    <!-- 1. pick files + options -->
+    <section id="view-files" hidden>
+      <label class="drop" id="drop">
+        <input type="file" id="file-input" accept="application/pdf,image/jpeg,image/png,.pdf,.jpg,.jpeg,.png" multiple class="sr-only" />
+        <span class="drop-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M6 10l6-6 6 6M4 20h16"/></svg>
+        </span>
+        <b id="drop-title">Add files to print</b>
+        <span>PDF, JPG or PNG, up to 30 MB each</span>
+      </label>
+      <div class="file-list" id="file-list"></div>
+    </section>
+
+    <!-- 2. name + payment -->
+    <section id="view-details" class="stack" hidden>
+      <button type="button" class="btn btn-ghost btn-sm" id="back-to-files" style="justify-self:start">Change files</button>
+      <div class="card stack">
+        <h2>Your details</h2>
+        <label class="field">
+          <span>Name</span>
+          <input class="input" id="cust-name" autocomplete="name" maxlength="60" placeholder="So the shop can call you" required />
+        </label>
+        <label class="field">
+          <span>Mobile number <small>(optional)</small></span>
+          <input class="input" id="cust-phone" inputmode="numeric" autocomplete="tel" maxlength="14" placeholder="10-digit number" />
+        </label>
+      </div>
+      <div class="card stack">
+        <h2>How will you pay?</h2>
+        <div class="pay-options" id="pay-options"></div>
+      </div>
+      <p class="err" id="details-error" role="alert"></p>
+    </section>
+
+    <!-- 3. uploading -->
+    <section id="view-uploading" class="card stack" hidden>
+      <h2>Uploading your files</h2>
+      <p class="muted small">Keep this page open until the upload finishes.</p>
+      <div class="stack" id="upload-list"></div>
+    </section>
+
+    <!-- 4. pay by UPI -->
+    <section id="view-pay" class="stack" hidden>
+      <div class="ticket">
+        <p class="muted small">Order</p>
+        <span class="code-chip" id="pay-code">----</span>
+        <p class="muted small">Pay the shop to print</p>
+        <div class="big-amount" id="pay-amount">₹0</div>
+      </div>
+      <a class="btn btn-block btn-cyan" id="upi-open" href="#">Pay with a UPI app</a>
+      <div class="card stack" id="upi-desktop">
+        <p class="small muted">Or scan with any UPI app (GPay, PhonePe, Paytm, BHIM)</p>
+        <div class="qr-box" id="upi-qr"></div>
+        <div class="upi-id"><span id="upi-id">shop@upi</span><button class="btn btn-ghost btn-sm" type="button" id="copy-upi">Copy</button></div>
+      </div>
+      <div class="card stack">
+        <h2>Paid already?</h2>
+        <label class="field" id="utr-field">
+          <span id="utr-label">Last 4 digits of the UPI reference <small>(optional)</small></span>
+          <input class="input" id="utr" inputmode="numeric" maxlength="12" placeholder="e.g. 4821" />
+          <small>Find it in your UPI app under this payment. It helps the shop find your payment quickly.</small>
+        </label>
+        <button class="btn btn-block" type="button" id="paid-btn">I've paid</button>
+        <p class="err" id="pay-error" role="alert"></p>
+      </div>
+      <button class="btn btn-ghost btn-sm" type="button" id="cancel-btn" style="justify-self:center">Cancel order</button>
+    </section>
+
+    <!-- 5. status -->
+    <section id="view-status" class="stack" hidden>
+      <div class="ticket">
+        <p class="muted small">Show this code at the counter</p>
+        <span class="code-chip" id="status-code">----</span>
+        <p id="status-headline"><b>Order sent</b></p>
+      </div>
+      <div class="card">
+        <ol class="track" id="track"></ol>
+      </div>
+      <div class="card stack">
+        <div class="row"><h3>Your order</h3><span class="spacer"></span><b id="status-total"></b></div>
+        <div class="stack small" id="status-files"></div>
+      </div>
+      <button class="btn btn-ghost" type="button" id="new-order">Print more files</button>
+    </section>
+
+    <p class="powered">Printing by <a href="/">PrintGo</a></p>
+  </main>
+
+  <!-- sticky total + main action -->
+  <div class="paybar" id="paybar" hidden>
+    <div class="paybar-inner">
+      <div class="paybar-total">
+        <strong id="total-amount">₹0</strong>
+        <span id="total-pages">0 pages</span>
+      </div>
+      <button class="btn" type="button" id="primary-btn" disabled>Continue</button>
+    </div>
+  </div>
+
+  <script type="module" src="/assets/js/shop.js"></script>
+</body>
+</html>

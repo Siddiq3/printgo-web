@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Shop panel | PrintGo</title>
+  <meta name="theme-color" content="#f4f6f9" />
+  <meta name="robots" content="noindex" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/app.css" />
+  <script src="/config.js"></script>
+</head>
+<body>
+  <!-- ============ sign in / register ============ -->
+  <div class="auth" id="auth" hidden>
+    <aside class="auth-art">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="14.5" cy="15" r="7" fill="#0a8fd1" opacity=".9" /><circle cx="17.5" cy="15" r="7" fill="#d7266f" opacity=".8" /><circle cx="16" cy="17.6" r="7" fill="#f5c518" opacity=".75" />
+          <circle cx="16" cy="16" r="11.5" fill="none" stroke="#fff" stroke-width="2" /><path d="M16 1v30M1 16h30" stroke="#fff" stroke-width="2" />
+        </svg>
+        PrintGo
+      </a>
+      <div>
+        <h2>Your counter, without the WhatsApp downloads</h2>
+        <p>Customers scan, upload and pay. You approve and it prints.</p>
+      </div>
+      <div class="auth-sheets" aria-hidden="true">
+        <i style="--r:-14deg;--c:var(--magenta)"></i><i style="--r:-4deg;--c:var(--yellow)"></i><i style="--r:6deg"></i>
+      </div>
+    </aside>
+    <div class="auth-form">
+      <form id="login-form" novalidate>
+        <h1>Sign in to your shop</h1>
+        <label class="field"><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
+        <label class="field"><span>Password</span><input class="input" name="password" type="password" autocomplete="current-password" required /></label>
+        <p class="err" data-error role="alert"></p>
+        <button class="btn btn-block" type="submit">Sign in</button>
+        <p class="auth-switch">New to PrintGo? <button type="button" data-to="signup">Register your shop</button></p>
+      </form>
+      <form id="signup-form" novalidate hidden>
+        <h1>Register your shop</h1>
+        <p class="muted small">14 days free with 100 pages a day. No card needed.</p>
+        <label class="field"><span>Shop name</span><input class="input" name="shopName" required maxlength="80" placeholder="e.g. Ravi Xerox Centre" /></label>
+        <label class="field"><span>Your name</span><input class="input" name="ownerName" autocomplete="name" required maxlength="80" /></label>
+        <div class="row" style="align-items:stretch">
+          <label class="field" style="flex:1;min-width:160px"><span>Mobile</span><input class="input" name="phone" inputmode="numeric" autocomplete="tel" required maxlength="14" /></label>
+          <label class="field" style="flex:1.4;min-width:200px"><span>Email</span><input class="input" name="email" type="email" autocomplete="email" required /></label>
+        </div>
+        <label class="field"><span>Password</span><input class="input" name="password" type="password" autocomplete="new-password" minlength="8" required /><small>At least 8 characters</small></label>
+        <p class="err" data-error role="alert"></p>
+        <button class="btn btn-block" type="submit">Create shop</button>
+        <p class="auth-switch">Already registered? <button type="button" data-to="login">Sign in</button></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- ============ owner app ============ -->
+  <div class="shell" id="app" hidden>
+    <aside class="side">
+      <a class="brand" href="/">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="14.5" cy="15" r="7" fill="#0a8fd1" opacity=".85" /><circle cx="17.5" cy="15" r="7" fill="#d7266f" opacity=".75" /><circle cx="16" cy="17.6" r="7" fill="#f5c518" opacity=".7" />
+          <circle cx="16" cy="16" r="11.5" fill="none" stroke="#18212f" stroke-width="2" /><path d="M16 1v30M1 16h30" stroke="#18212f" stroke-width="2" />
+        </svg>
+        PrintGo
+      </a>
+      <nav id="side-nav" aria-label="Shop panel"></nav>
+      <div class="side-foot">
+        <span class="muted" id="side-shop"></span>
+        <button type="button" id="logout">Sign out</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="topbar">
+        <h1 id="page-title">Orders</h1>
+        <span class="spacer"></span>
+        <span class="pill" id="live-pill" data-tone="">Connecting</span>
+        <label class="switch" title="Customers can place orders">
+          <input type="checkbox" id="open-toggle" />
+          <span><b id="open-label">Open</b></span>
+        </label>
+      </div>
+      <div id="plan-banner"></div>
+      <div id="page"></div>
+    </main>
+
+    <nav class="tabs" id="tabs" aria-label="Shop panel"></nav>
+  </div>
+
+  <div id="drawer-root"></div>
+  <script type="module" src="/assets/js/admin.js"></script>
+</body>
+</html>

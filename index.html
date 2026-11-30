@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PrintGo: QR printing for Xerox and print shops</title>
+  <meta name="description" content="Customers scan your QR, upload files from their phone and pay your UPI. Jobs print automatically on your shop printer. Plans from ₹149/month." />
+  <meta property="og:title" content="PrintGo: customers scan, files print" />
+  <meta property="og:description" content="QR upload-and-print for Xerox shops. Works with any Windows printer. 14-day free trial." />
+  <meta name="theme-color" content="#f4f6f9" />
+  <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/assets/css/base.css" />
+  <link rel="stylesheet" href="/assets/css/landing.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <header class="nav">
+    <div class="wrap nav-inner">
+      <a class="brand" href="/" aria-label="PrintGo home">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="14.5" cy="15" r="7" fill="#0a8fd1" opacity=".85" />
+          <circle cx="17.5" cy="15" r="7" fill="#d7266f" opacity=".75" />
+          <circle cx="16" cy="17.6" r="7" fill="#f5c518" opacity=".7" />
+          <circle cx="16" cy="16" r="11.5" fill="none" stroke="#18212f" stroke-width="2" />
+          <path d="M16 1v30M1 16h30" stroke="#18212f" stroke-width="2" />
+        </svg>
+        PrintGo
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Questions</a>
+      </nav>
+      <div class="nav-cta">
+        <a class="nav-signin" href="/admin">Sign in</a>
+        <a class="btn btn-sm" href="/admin#signup">Start free trial</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO: the one loud moment. Sheets fly from a phone into a printer tray. -->
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-title">
+            <span class="line"><span>Customers scan.</span></span>
+            <span class="line"><span>Files print.</span></span>
+            <span class="line"><span>You keep working.</span></span>
+          </h1>
+          <p class="hero-lede">
+            PrintGo puts a QR code on your Xerox counter. Customers upload from their phone, pick pages,
+            copies and colour, and pay your UPI. The job prints on your printer by itself, with no WhatsApp
+            downloads and no pen drives.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="/admin#signup">Start 14-day free trial</a>
+            <a class="btn btn-ghost" href="#how">See how it works</a>
+          </div>
+          <ul class="hero-facts">
+            <li>Works with any Windows printer</li>
+            <li>Money goes straight to your UPI</li>
+            <li>From ₹149 a month</li>
+          </ul>
+        </div>
+
+        <div class="hero-stage" aria-hidden="true">
+          <span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span>
+          <canvas id="hero-canvas"></canvas>
+          <!-- static fallback if WebGL / three.js can't load -->
+          <div class="hero-fallback">
+            <div class="fb-sheet s1"></div>
+            <div class="fb-sheet s2"></div>
+            <div class="fb-sheet s3"></div>
+          </div>
+          <div class="hero-ticket" id="hero-ticket">
+            <span class="ticket-code">K7P2</span>
+            <span class="ticket-meta"><b id="ticket-pages">12</b> pages printed</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The counter, before and after -->
+    <section class="counter" aria-labelledby="counter-title">
+      <div class="wrap">
+        <h2 id="counter-title" class="section-title">Same counter. Half the work.</h2>
+        <div class="compare">
+          <div class="compare-col before">
+            <h3>Without PrintGo</h3>
+            <ol>
+              <li>Customer sends the file on WhatsApp, or brings a pen drive</li>
+              <li>You download it, open it and count the pages</li>
+              <li>You ask: colour or black and white? How many copies? Which pages?</li>
+              <li>You work out the price and wait for change</li>
+              <li>The next customer is waiting the whole time</li>
+            </ol>
+          </div>
+          <div class="compare-col after">
+            <h3>With PrintGo</h3>
+            <ol>
+              <li>Customer scans the QR standee on your counter</li>
+              <li>They upload and choose pages, copies, colour and paper on their phone</li>
+              <li>They see the exact price and pay your UPI</li>
+              <li>You tap Approve, or let it print automatically</li>
+              <li>Pages come out in order, with the customer's code on the screen</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Setup is a real sequence, so it's numbered -->
+    <section class="how" id="how" aria-labelledby="how-title">
+      <div class="wrap">
+        <div class="how-head">
+          <h2 id="how-title" class="section-title">Set up before your next customer walks in</h2>
+          <p>Four steps, about five minutes. You keep your printer, your PC and your UPI ID.</p>
+        </div>
+        <ol class="steps">
+          <li class="step">
+            <span class="step-num">1</span>
+            <h3>Register your shop</h3>
+            <p>Add your shop name and UPI ID. You get an admin panel and your own upload link.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">2</span>
+            <h3>Install PrintGo on the counter PC</h3>
+            <p>A small Windows app that sits in the tray, starts with the PC and uses very little memory.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">3</span>
+            <h3>Enter your 6-digit shop key</h3>
+            <p>The app finds your printers. Choose one for black and white and one for colour.</p>
+          </li>
+          <li class="step">
+            <span class="step-num">4</span>
+            <h3>Put the QR standee on the counter</h3>
+            <p>Print it from your admin panel. Customers scan, pay and pick up their pages.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Interactive: what the owner sees -->
+    <section class="queue-demo" aria-labelledby="queue-title">
+      <div class="wrap queue-grid">
+        <div class="queue-copy">
+          <h2 id="queue-title" class="section-title">You stay in control of every page</h2>
+          <p>
+            Every order shows the customer's name, the pages, the price and how they paid.
+            Check your UPI soundbox, tap Approve, and it prints. Cash customers choose
+            "Pay at counter" and you approve after collecting.
+          </p>
+          <ul class="ticks">
+            <li>Live orders with a sound alert, on your phone or the PC</li>
+            <li>Jobs wait safely if the PC is off, then print in order</li>
+            <li>Files are deleted after printing</li>
+            <li>Daily earnings, pages and colour vs B&amp;W at a glance</li>
+          </ul>
+        </div>
+        <div class="queue-board" id="queue-board" aria-label="Example order screen">
+          <div class="board-head">
+            <span>Orders</span>
+            <span class="board-live"><i></i>Live</span>
+          </div>
+          <ul class="board-list" id="board-list"></ul>
+          <p class="board-hint">Try it: tap Approve on an order.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section class="pricing" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap">
+        <div class="pricing-head">
+          <h2 id="pricing-title" class="section-title">Pay for the shop you run</h2>
+          <div class="seg" role="group" aria-label="Billing period">
+            <button type="button" aria-pressed="true" data-period="monthly">Monthly</button>
+            <button type="button" aria-pressed="false" data-period="yearly">Yearly</button>
+          </div>
+        </div>
+        <div class="plans" id="plans"></div>
+        <p class="pricing-note">
+          Every plan includes colour and B&amp;W printing, PDF and photo upload, page and copy selection,
+          double-sided printing, UPI and counter payment, setup help and support. Start with 14 days free, no card needed.
+        </p>
+      </div>
+    </section>
+
+    <section class="faq" id="faq" aria-labelledby="faq-title">
+      <div class="wrap faq-grid">
+        <h2 id="faq-title" class="section-title">Questions shop owners ask</h2>
+        <div class="faq-list">
+          <details>
+            <summary>Do I need a special printer?</summary>
+            <p>No. Any printer that works from Windows works with PrintGo: HP, Canon, Epson, Brother, Ricoh, Konica Minolta, Xerox, laser or ink tank.</p>
+          </details>
+          <details>
+            <summary>Which Windows versions?</summary>
+            <p>Windows 10 and Windows 11 (64-bit). The app runs quietly in the tray and starts when the PC starts.</p>
+          </details>
+          <details>
+            <summary>What if the PC is off or the internet drops?</summary>
+            <p>Orders wait safely online. When the PC is back, they print in the order they came in.</p>
+          </details>
+          <details>
+            <summary>How do customers pay?</summary>
+            <p>Straight to your own UPI ID, so there is no commission and no waiting for settlement. Or they choose "Pay at counter" and pay cash or UPI in person. Nothing prints until you approve, unless you turn on auto-print.</p>
+          </details>
+          <details>
+            <summary>What happens to customer files?</summary>
+            <p>They're stored privately while the order is open and deleted right after printing. Anything left over is removed automatically within a day.</p>
+          </details>
+          <details>
+            <summary>Can I try before paying?</summary>
+            <p>Yes. Every new shop gets 14 days free with 100 pages a day. No card needed.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap closing-inner">
+        <h2>Put the QR on your counter this week</h2>
+        <p>Set up takes five minutes. Your first 14 days are free.</p>
+        <a class="btn btn-cyan" href="/admin#signup">Register your shop</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span class="brand brand-small">PrintGo</span>
+      <nav aria-label="Footer">
+        <a href="/admin">Shop sign in</a>
+        <a href="#pricing">Pricing</a>
+        <a href="mailto:support@printgo.in">support@printgo.in</a>
+      </nav>
+      <small>© <span id="year"></span> PrintGo</small>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/js/landing.js"></script>
+</body>
+</html>

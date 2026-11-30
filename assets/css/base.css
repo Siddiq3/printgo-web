@@ -1,0 +1,363 @@
+/* PrintGo design tokens + shared primitives.
+   Palette comes from print itself: cool paper, ink, and the CMY process colours. */
+:root {
+  --paper: #f4f6f9;
+  --sheet: #ffffff;
+  --ink: #18212f;
+  --ink-2: #3b4658;
+  --ink-soft: #5d6879;
+  --line: #dce1e8;
+  --line-strong: #c3cad5;
+  --cyan: #0a8fd1;
+  --cyan-deep: #0672a8;
+  --cyan-tint: #e3f3fb;
+  --magenta: #d7266f;
+  --magenta-tint: #fce8f0;
+  --yellow: #f5c518;
+  --yellow-tint: #fff7d6;
+  --green: #138a55;
+  --green-tint: #e2f5ec;
+  --red: #c4302b;
+  --red-tint: #fbe7e6;
+
+  --font-display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Instrument Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  /* modular scale 1.25 */
+  --t-xs: 0.8rem;
+  --t-sm: 0.9rem;
+  --t-md: 1rem;
+  --t-lg: 1.25rem;
+  --t-xl: 1.563rem;
+  --t-2xl: 1.953rem;
+  --t-3xl: 2.441rem;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 18px;
+  --shadow-sheet: 0 1px 0 rgba(24, 33, 47, 0.06), 0 8px 24px -12px rgba(24, 33, 47, 0.22);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --max: 1180px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin: 0;
+  font-weight: 750;
+}
+
+p {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.wrap {
+  width: min(var(--max), 100% - 40px);
+  margin-inline: auto;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- brand mark: registration target ---------- */
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.3rem;
+  letter-spacing: -0.03em;
+}
+
+.brand-mark {
+  width: 28px;
+  height: 28px;
+  flex: none;
+}
+
+/* ---------- buttons ---------- */
+.btn {
+  --btn-bg: var(--ink);
+  --btn-fg: #fff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 20px;
+  border: 1.5px solid var(--btn-bg);
+  border-radius: 999px;
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.15s var(--ease-out), background 0.15s, border-color 0.15s;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  --btn-bg: var(--ink-2);
+}
+
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+.btn[disabled],
+.btn.is-busy {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-ghost {
+  --btn-bg: transparent;
+  --btn-fg: var(--ink);
+  border-color: var(--line-strong);
+}
+
+.btn-ghost:hover {
+  --btn-bg: var(--sheet);
+  border-color: var(--ink);
+}
+
+.btn-cyan {
+  --btn-bg: var(--cyan);
+}
+
+.btn-cyan:hover {
+  --btn-bg: var(--cyan-deep);
+}
+
+.btn-danger {
+  --btn-bg: transparent;
+  --btn-fg: var(--red);
+  border-color: #e9b7b5;
+}
+
+.btn-danger:hover {
+  --btn-bg: var(--red-tint);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 0 14px;
+  font-size: var(--t-sm);
+}
+
+.btn-block {
+  width: 100%;
+}
+
+/* ---------- form fields ---------- */
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field > span {
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.field small {
+  color: var(--ink-soft);
+  font-size: var(--t-xs);
+}
+
+.input {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 14px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--r-md);
+  background: var(--sheet);
+  transition: border-color 0.15s;
+}
+
+.input:hover {
+  border-color: var(--ink-soft);
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 3px var(--cyan-tint);
+}
+
+/* segmented choice (B&W / Colour etc.) */
+.seg {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 999px;
+  background: #e8ecf1;
+  gap: 2px;
+}
+
+.seg button {
+  border: 0;
+  background: transparent;
+  padding: 7px 14px;
+  border-radius: 999px;
+  font-size: var(--t-sm);
+  font-weight: 600;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.seg button[aria-pressed='true'] {
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: 0 1px 3px rgba(24, 33, 47, 0.16);
+}
+
+/* status pills */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: var(--t-xs);
+  font-weight: 650;
+  background: #e8ecf1;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+
+.pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.pill[data-tone='cyan'] {
+  background: var(--cyan-tint);
+  color: var(--cyan-deep);
+}
+
+.pill[data-tone='magenta'] {
+  background: var(--magenta-tint);
+  color: var(--magenta);
+}
+
+.pill[data-tone='yellow'] {
+  background: var(--yellow-tint);
+  color: #8a6a00;
+}
+
+.pill[data-tone='green'] {
+  background: var(--green-tint);
+  color: var(--green);
+}
+
+.pill[data-tone='red'] {
+  background: var(--red-tint);
+  color: var(--red);
+}
+
+/* toast */
+.toast-host {
+  position: fixed;
+  inset: auto 0 20px 0;
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 100;
+}
+
+.toast {
+  pointer-events: auto;
+  max-width: min(440px, calc(100% - 32px));
+  padding: 12px 18px;
+  border-radius: var(--r-md);
+  background: var(--ink);
+  color: #fff;
+  font-size: var(--t-sm);
+  box-shadow: 0 12px 30px -10px rgba(24, 33, 47, 0.5);
+  animation: toast-in 0.35s var(--ease-out);
+}
+
+.toast[data-tone='error'] {
+  background: var(--red);
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
