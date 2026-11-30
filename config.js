@@ -1,7 +1,7 @@
-// Set these from the printgo-backend stack outputs (ApiUrl, WsUrl) after `sam deploy`.
+// Set these to the printgo-backend Worker address that `npm run deploy` prints.
 window.PRINTGO_CONFIG = {
-  apiUrl: 'https://YOUR_API_ID.execute-api.ap-south-1.amazonaws.com/prod',
-  wsUrl: 'wss://YOUR_WS_ID.execute-api.ap-south-1.amazonaws.com/prod',
+  apiUrl: 'https://printgo-api.YOUR-SUBDOMAIN.workers.dev',
+  wsUrl: 'wss://printgo-api.YOUR-SUBDOMAIN.workers.dev/ws',
   // Where shops download the Windows app (GitHub release of printgo-agent).
   agentDownloadUrl: 'https://github.com/Siddiq3/printgo-agent/releases/latest',
   supportPhone: '',

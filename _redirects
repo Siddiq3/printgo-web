@@ -1,0 +1,3 @@
+# Cloudflare Pages rewrites (same as vercel.json)
+/s/*        /shop.html   200
+/admin/*    /admin.html  200

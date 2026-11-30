@@ -164,9 +164,13 @@ function connect() {
   }
   clearInterval(state.pollTimer);
   // safety net in case the socket misses something
+  // live socket does the real work; poll slowly as a safety net (faster if the socket is down)
+  let tick = 0;
   state.pollTimer = setInterval(() => {
+    tick++;
+    if (document.hidden || (state.liveOn && tick % 4 !== 0)) return;
     refreshPending();
-    if (state.route === 'orders' && !document.hidden) loadJobs({ silent: true });
+    if (state.route === 'orders') loadJobs({ silent: true });
   }, 20000);
 }
 

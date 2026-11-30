@@ -11,19 +11,19 @@ It's a static site with no build step: plain HTML, CSS and ES modules. three.js,
 
 ## Configure
 
-Edit `config.js` with the outputs from `printgo-backend` after `sam deploy`:
+Edit `config.js` with the Worker address that `printgo-backend` prints after `npm run deploy`:
 
 ```js
 window.PRINTGO_CONFIG = {
-  apiUrl: 'https://xxxx.execute-api.ap-south-1.amazonaws.com/prod', // ApiUrl
-  wsUrl: 'wss://yyyy.execute-api.ap-south-1.amazonaws.com/prod',    // WsUrl
+  apiUrl: 'https://printgo-api.<you>.workers.dev',
+  wsUrl: 'wss://printgo-api.<you>.workers.dev/ws',
   agentDownloadUrl: 'https://github.com/Siddiq3/printgo-agent/releases/latest',
 };
 ```
 
 Set the backend's `WebAppUrl` parameter to the site's address, for example `https://printgo.in`. The backend uses it for shop links and the Cashfree return URL `/admin/billing`.
 
-## Run locally (no AWS needed)
+## Run locally (no backend needed)
 
 ```bash
 node dev/mock-server.mjs
@@ -36,9 +36,9 @@ The mock server fakes the API in memory, accepts uploads and pretends to print a
 
 ## Deploy
 
-**Vercel:** import the repo with no build command and the output directory set to the repo root. `vercel.json` already rewrites `/s/:slug` and `/admin/*`.
+**Cloudflare Pages (recommended, free):** Workers & Pages → Create → Pages → connect this repo. Leave the build command empty and set the output directory to `/`. `_redirects` already rewrites `/s/*` and `/admin/*`. Add your domain (e.g. `printgo.in`) under Custom domains.
 
-Any other static host works too (S3 + CloudFront, Netlify, Cloudflare Pages). Add the same two rewrites there.
+**Vercel** also works: `vercel.json` has the same rewrites. Note that Vercel's free plan is for non-commercial use.
 
 ## Structure
 

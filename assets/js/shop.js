@@ -569,7 +569,7 @@ function showStatus() {
     } catch {
       /* keep polling */
     }
-    state.pollTimer = setTimeout(poll, document.hidden ? 15000 : 4000);
+    state.pollTimer = setTimeout(poll, document.hidden ? 20000 : 6000);
   };
   state.pollTimer = setTimeout(poll, 3000);
 }
