@@ -48,6 +48,8 @@ assets/css/base.css      design tokens: paper, ink and CMY process colours; butt
 assets/css/landing.css   landing page
 assets/css/app.css       customer page, owner panel, printable standee
 assets/js/hero3d.js      three.js scene
+assets/js/motion.js      intro splash, printer rail, pinned scroll journey (phone → QR → upload → UPI soundbox → approve → printer), setup path
+assets/css/motion.css    styles for the above, all driven by scroll progress
 assets/js/landing.js     pricing toggle, interactive order board
 assets/js/shop.js        customer flow (pdf.js page counting, S3 upload with progress, UPI deep link + QR)
 assets/js/admin.js       owner panel (WebSocket live updates with polling fallback)
@@ -56,4 +58,4 @@ assets/js/pricing.js     price preview (same maths as the backend)
 dev/mock-server.mjs      local preview server
 ```
 
-Design notes: the palette comes from printing itself (cool paper, ink, and cyan, magenta and yellow). Headlines use Bricolage Grotesque and body text uses Instrument Sans. The 3D hero is the one loud moment. Everything else stays quiet, and motion respects `prefers-reduced-motion`.
+Design notes: the palette comes from printing itself (cool paper, ink, and cyan, magenta and yellow). Headlines use Bricolage Grotesque and body text uses Instrument Sans. Motion is on objects, not just text: a CMYK intro splash (once per session, skippable), the 3D hero, a drifting printer rail, a pinned scroll scene that plays one order from QR scan to printed pages, and a sheet that travels along the setup steps. With `prefers-reduced-motion` the scene shows its finished state and nothing pins.
